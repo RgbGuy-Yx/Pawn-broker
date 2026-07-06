@@ -3,6 +3,9 @@
 //
 // These schemas validate user-supplied data BEFORE it hits Mongoose.
 // Mongoose validators are a safety net; Zod is the primary gate.
+//
+// NOTE: Uses Zod v4 API — `error` replaces the v3 `required_error` param,
+// and `z.enum()` accepts a `message` string directly.
 // ---------------------------------------------------------------------------
 
 import { z } from "zod";
@@ -45,7 +48,7 @@ export const CreateLoanSchema = z
       .string()
       .min(1, "Customer ID is required"),
     loanDate: z
-      .coerce.date({ required_error: "Loan date is required" }),
+      .coerce.date({ error: "Loan date is required" }),
     principal: z
       .number()
       .positive("Principal must be greater than 0"),
@@ -67,7 +70,7 @@ export const CreateLoanSchema = z
       .number()
       .nonnegative("Estimated value must be non-negative"),
     paymentMode: z.enum(["cash", "bank"], {
-      errorMap: () => ({ message: "Payment mode must be 'cash' or 'bank'" }),
+      message: "Payment mode must be 'cash' or 'bank'",
     }),
   })
   .refine((data) => data.grossWeight >= data.stoneWeight, {
@@ -89,12 +92,12 @@ export const CreatePaymentSchema = z.object({
     .string()
     .min(1, "Loan ID is required"),
   paymentDate: z
-    .coerce.date({ required_error: "Payment date is required" }),
+    .coerce.date({ error: "Payment date is required" }),
   amountPaid: z
     .number()
     .positive("Amount paid must be greater than 0"),
   paymentMode: z.enum(["cash", "bank"], {
-    errorMap: () => ({ message: "Payment mode must be 'cash' or 'bank'" }),
+    message: "Payment mode must be 'cash' or 'bank'",
   }),
 });
 

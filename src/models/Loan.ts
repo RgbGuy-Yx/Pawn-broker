@@ -120,11 +120,10 @@ const LoanSchema = new Schema<ILoan>(
 // Pre-validate hook — auto-calculate netWeight so callers never need to
 // supply it manually.  The value is *stored* in the document (not a virtual).
 // ---------------------------------------------------------------------------
-LoanSchema.pre("validate", function (next) {
+LoanSchema.pre("validate", function () {
   if (this.grossWeight != null && this.stoneWeight != null) {
     this.netWeight = this.grossWeight - this.stoneWeight;
   }
-  next();
 });
 
 /**

@@ -1,66 +1,50 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div style={{ maxWidth: "800px", margin: "2rem auto", textAlign: "center" }}>
+      <h1 style={{ fontSize: "2.5rem", fontWeight: 800, marginBottom: "1rem" }}>
+        Pawn Broker Ledger Manager
+      </h1>
+      <p style={{ fontSize: "1.1rem", opacity: 0.8, marginBottom: "3rem" }}>
+        Internal accounting and loan management system. Select an action below to get started.
+      </p>
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+          gap: "1.5rem",
+          marginTop: "1.5rem",
+        }}
+      >
+        <Link href="/loans/new" className="box-card" style={{ display: "block", cursor: "pointer" }}>
+          <h2 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "0.5rem", color: "var(--accent-color)" }}>
+            New Loan Disbursement
+          </h2>
+          <p style={{ fontSize: "0.9rem", opacity: 0.8 }}>
+            Disburse a loan against pledged items, record the ledger entries, and create customer profiles.
           </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        </Link>
+
+        <Link href="/loans" className="box-card" style={{ display: "block", cursor: "pointer" }}>
+          <h2 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "0.5rem", color: "var(--accent-color)" }}>
+            All Loans Index
+          </h2>
+          <p style={{ fontSize: "0.9rem", opacity: 0.8 }}>
+            Browse existing pawn loans, view customer names, current outstanding balances, and check repayment details.
+          </p>
+        </Link>
+
+        <Link href="/daybook" className="box-card" style={{ display: "block", cursor: "pointer" }}>
+          <h2 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "0.5rem", color: "var(--accent-color)" }}>
+            Day Book Ledger
+          </h2>
+          <p style={{ fontSize: "0.9rem", opacity: 0.8 }}>
+            Audit double-entry accounting records, view debit/credit distributions, and verify balanced registers.
+          </p>
+        </Link>
+      </div>
     </div>
   );
 }
